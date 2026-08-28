@@ -1,0 +1,13 @@
+--- advanced_ai_agents/multi_agent_apps/ai_news_and_podcast_agents/beifong/scheduler.py
++++ advanced_ai_agents/multi_agent_apps/ai_news_and_podcast_agents/beifong/scheduler.py
+@@ -5,2 +5,3 @@
+ from datetime import datetime
++import shlex
+ import traceback
+@@ -96,4 +97,4 @@
+         process = subprocess.Popen(
+-            command,
+-            shell=True,
++            shlex.split(command),
++            shell=False,
+             stdout=subprocess.PIPE,

@@ -3,6 +3,7 @@ import time
 import signal
 import subprocess
 from datetime import datetime
+import shlex
 import traceback
 from concurrent.futures import ThreadPoolExecutor
 from apscheduler.schedulers.background import BackgroundScheduler
@@ -95,8 +96,8 @@ def execute_task(task_id, command):
     print(f"INFO: Starting task {task_id}: {command}")
     try:
         process = subprocess.Popen(
-            command,
-            shell=True,
+            shlex.split(command),
+            shell=False,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True,
